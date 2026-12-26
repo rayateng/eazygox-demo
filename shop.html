@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EazygoX — Shop</title>
+<meta name="description" content="Browse all EazygoX products with category, color and sort filters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="shop">
+<div id="site-header"></div>
+<main>
+<div class="page-head"><div class="container"><h1 id="shop-title">Shop</h1><p id="shop-count">Loading…</p></div></div>
+<div class="container">
+  <div class="panel">
+    <div class="filter-row">
+      <form class="search-box" id="shop-search-form" role="search"><svg class="icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg><input id="shop-q" type="search" placeholder="Search products..." aria-label="Search products"></form>
+      <div class="filters-desktop" id="filters-desktop"></div>
+      <button class="btn btn-primary filter-toggle" data-toggle-filters aria-expanded="false"><svg class="icon" viewBox="0 0 24 24"><path d="M10 18h4v-2h-4v2zM3 6v2h18V6H3zm3 7h12v-2H6v2z"/></svg> Filter</button>
+    </div>
+    <div class="filters-mobile" id="filters-mobile"></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Categories"></div>
+  <div class="grid" id="shop-grid" style="padding-bottom:48px"></div>
+  <div class="empty" id="shop-empty" hidden><h3>No products found</h3><button class="btn btn-outline" data-reset>Reset Filters</button></div>
+</div>
+</main>
+<div id="site-footer"></div>
+<noscript><p style="padding:24px;text-align:center">This mock-up needs JavaScript enabled.</p></noscript>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
