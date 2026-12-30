@@ -117,7 +117,7 @@
 
   var seq = 0;
 
-  function productArt(category, colorName) {
+  function productArt(category, colorName, label) {
     var hex = COLOR_HEX[String(colorName || 'gray').toLowerCase()] || '#9e9e9e';
     var id = 'art' + (++seq);
     var dark = shade(hex, -0.3), light = shade(hex, 0.35), line = shade(hex, -0.45);
@@ -185,10 +185,19 @@
         body = '<rect x="120" y="120" width="160" height="160" rx="20" ' + B + '/>';
     }
 
+    var safeLabel = String(label || (category + ' product image')).replace(/["<>&]/g, '');
     return '<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' +
-      category + ' product image">' + defs +
+      safeLabel + '">' + defs +
       '<circle cx="200" cy="205" r="150" fill="#fff" opacity=".75"/>' + body + '</svg>';
   }
+
+  /* Product-line names already present in the catalog titles. */
+  var BRAND_BY_ID = {
+    p1: 'Nova', p2: 'Nova', p3: 'Pulse', p4: 'Slate', p5: 'Slate',
+    p6: 'AirBeat', p7: 'AirBeat', p8: 'BassCore', p9: 'ViewMax', p10: 'ViewMax',
+    p11: 'ZenBook', p12: 'ZenBook'
+  };
+  for (var bi = 0; bi < PRODUCTS.length; bi++) PRODUCTS[bi].brand = BRAND_BY_ID[PRODUCTS[bi].id] || '';
 
   global.EGX_DATA = {
     COLOR_HEX: COLOR_HEX,

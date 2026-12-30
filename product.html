@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EazygoX — Product</title>
-<meta name="description" content="Product details, specifications and related items.">
+<title>EazyGoX — Product</title>
+<meta name="description" content="Product details, specifications, shipping and related items.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
@@ -12,23 +12,43 @@
 </head>
 <body data-page="product">
 <div id="site-header"></div>
-<main>
+<main id="main">
 <div class="container">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a id="pd-crumb-cat" href="shop.html">Category</a> / <b id="pd-crumb-name">Product</b></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><a href="shop.html">Shop</a><a id="pd-crumb-cat" href="shop.html">Category</a><b id="pd-crumb-name">Product</b></nav>
   <div class="pd" id="pd"></div>
 
   <div class="tabs">
-    <div class="tab-list" role="tablist"><button class="on" data-tab="desc" role="tab">Description</button><button data-tab="specs" role="tab">Specifications</button></div>
-    <div class="tab-panel" id="tab-desc"><p id="pd-desc-panel"></p></div>
-    <div class="tab-panel" id="tab-specs" hidden><table class="spec-table"><tbody id="pd-spec-body"></tbody></table></div>
+    <div class="tab-list" role="tablist" aria-label="Product information">
+      <button class="on" type="button" data-tab="desc" role="tab" aria-selected="true">Description</button>
+      <button type="button" data-tab="specs" role="tab" aria-selected="false">Specifications</button>
+      <button type="button" data-tab="ship" role="tab" aria-selected="false">Shipping</button>
+      <button type="button" data-tab="returns" role="tab" aria-selected="false">Returns</button>
+      <button type="button" data-tab="reviews" role="tab" aria-selected="false">Reviews</button>
+    </div>
+    <div class="tab-panel" id="tab-desc" role="tabpanel"><p id="pd-desc-panel"></p></div>
+    <div class="tab-panel" id="tab-specs" role="tabpanel" hidden><table class="spec-table"><tbody id="pd-spec-body"></tbody></table></div>
+    <div class="tab-panel" id="tab-ship" role="tabpanel" hidden></div>
+    <div class="tab-panel" id="tab-returns" role="tabpanel" hidden></div>
+    <div class="tab-panel" id="tab-reviews" role="tabpanel" hidden></div>
   </div>
 
-  <div class="section-head" style="margin-top:40px"><h2>You may also like</h2><a class="link-more" href="shop.html">See all</a></div>
-  <div class="grid" id="related" style="padding-bottom:48px"></div>
+  <div class="section-head" style="margin-top:36px"><h2>Similar products</h2><a class="link-more" href="shop.html">See all</a></div>
+  <div class="grid" id="related"></div>
+
+  <section id="pairs-wrap" hidden style="margin-top:36px">
+    <div class="section-head"><div><h2>Pairs well with</h2><p>Other catalog items that complement this category.</p></div></div>
+    <div class="grid" id="pairs"></div>
+  </section>
+
+  <section id="recent-wrap" hidden style="margin-top:36px;padding-bottom:48px">
+    <div class="section-head"><h2>Recently viewed</h2></div>
+    <div class="grid" id="recent"></div>
+  </section>
+  <div style="height:28px"></div>
 </div>
 </main>
 <div id="site-footer"></div>
-<noscript><p style="padding:24px;text-align:center">This mock-up needs JavaScript enabled.</p></noscript>
+<noscript><p style="padding:24px;text-align:center">This storefront needs JavaScript enabled.</p></noscript>
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
 </body>

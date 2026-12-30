@@ -354,9 +354,18 @@
       if (chip) { s.category = chip.getAttribute('data-chip'); s.color = 'all'; render(); }
       if (e.target.closest('[data-reset]')) { s.q = ''; s.category = 'All'; s.color = 'all'; s.sort = 'default'; $('#shop-q').value = ''; render(); }
       var tg = e.target.closest('[data-toggle-filters]');
-      if (tg) { var fm = $('#filters-mobile'); fm.hidden = !fm.hidden; tg.setAttribute('aria-expanded', String(!fm.hidden)); }
+      if (tg) { setFiltersOpen($('#filters-mobile').hidden); }
+      if (e.target.id === 'filter-scrim') setFiltersOpen(false);
     });
-    $('#filters-mobile').hidden = true;
+    function setFiltersOpen(open) {
+      var fm = $('#filters-mobile');
+      var scr = $('#filter-scrim');
+      if (fm) fm.hidden = !open;
+      if (scr) { scr.hidden = !open; scr.classList.toggle('open', open); }
+      var tg = $('.filter-toggle');
+      if (tg) tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    setFiltersOpen(false);
     render();
   };
 
